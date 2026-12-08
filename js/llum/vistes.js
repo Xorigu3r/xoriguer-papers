@@ -2,7 +2,7 @@
 import { calculaFactura, aplicaSimulacio, diesEntre, PERIODES_ENERGIA } from './calc.js';
 import { explicacions as expl } from './textos.js';
 import { fmt } from '../nomina/calc.js';
-import { t } from '../i18n.js';
+import { t, decimal } from '../i18n.js';
 import { peuResultat, resumLlum } from '../historial.js';
 import { seccioPdf, enllacaPdf, resumLectura, CAMPS_PDF } from './vista-pdf.js';
 
@@ -33,8 +33,8 @@ function desa() {
 }
 
 const h = (html) => { const tpl = document.createElement('template'); tpl.innerHTML = html.trim(); return tpl.content; };
-const pct = (n) => `${String(Math.round(n * 100) / 100).replace('.', ',')} %`;
-const nombre = (n, dec = 6) => String(Math.round(n * 10 ** dec) / 10 ** dec).replace('.', ',');
+const pct = (n) => `${decimal(n, 2)} %`;
+const nombre = (n, dec = 6) => decimal(n, dec);
 const ajuda = (text, titol = t('Què és?')) => (text ? `<details class="ajuda"><summary>${titol}</summary><p>${text}</p></details>` : '');
 const linia = (nom, text) => (text ? `<details class="linia"><summary>${nom}</summary><p>${text}</p></details>` : nom);
 
@@ -74,8 +74,8 @@ export function vistaLlum(el, dades) {
             ${camp('potenciaP2', t('Potència vall (P2)'), { sufix: 'kW', placeholder: t('igual que P1'), text: x.potenciaP2 })}
           </div>
           <div class="graella">
-            ${camp('preuPotenciaP1', t('Preu potència P1'), { sufix: '€/kW·dia', text: t("Surt a la factura com a «€/kW dia». Si el teu contracte el dona per any, divideix-lo per 365.") })}
-            ${camp('preuPotenciaP2', t('Preu potència P2'), { sufix: '€/kW·dia' })}
+            ${camp('preuPotenciaP1', t('Preu potència P1'), { sufix: `€/kW·${t('dia')}`, text: t("Surt a la factura com a «€/kW dia». Si el teu contracte el dona per any, divideix-lo per 365.") })}
+            ${camp('preuPotenciaP2', t('Preu potència P2'), { sufix: `€/kW·${t('dia')}` })}
           </div>
         </fieldset>
         <fieldset>
@@ -97,10 +97,10 @@ export function vistaLlum(el, dades) {
         </fieldset>
         <fieldset>
           <legend>${t('Altres conceptes')}</legend>
-          ${camp('boSocialDia', t('Finançament del bo social'), { sufix: '€/dia', placeholder: '0', text: x.boSocial })}
+          ${camp('boSocialDia', t('Finançament del bo social'), { sufix: `€/${t('dia')}`, placeholder: '0', text: x.boSocial })}
           ${camp('descompte', t('Descomptes'), { sufix: '€', placeholder: '0', text: x.descompte })}
           ${casella('lloguer', t('Pago lloguer del comptador'))}
-          ${camp('lloguerDia', t('Lloguer del comptador'), { sufix: '€/dia', placeholder: nombre(dades.lloguerComptador.monofasicEurDia), text: x.lloguer })}
+          ${camp('lloguerDia', t('Lloguer del comptador'), { sufix: `€/${t('dia')}`, placeholder: nombre(dades.lloguerComptador.monofasicEurDia), text: x.lloguer })}
           ${camp('altres', t('Altres serveis (manteniment, assegurances...)'), { sufix: '€', placeholder: '0', text: x.altres })}
         </fieldset>
         <fieldset>
@@ -258,7 +258,7 @@ function pintaResultat(sortida, dades) {
         ${r.liniesPotencia.map((l) => `<tr><td>${t('Potència')} ${l.periode}</td><td class="num">${nombre(l.preuRegulat)} €/kW·${t('dia')}</td></tr>`).join('')}
         ${r.liniesEnergia.map((l) => `<tr><td>${t('Energia')} ${l.periode}</td><td class="num">${nombre(l.preuRegulat)} €/kWh</td></tr>`).join('')}
       </table>
-      <p class="petit">${t('Fonts: {fonts}.', { fonts: dades.fonts.slice(0, 2).map((f) => `<a href="${f.url}" target="_blank" rel="noopener">${f.nom.split(':')[0]}</a>`).join(', ') })}
+      <p class="petit">${t('Fonts: {fonts}.', { fonts: dades.fonts.slice(0, 2).map((f) => `<a href="${f.url}" target="_blank" rel="noopener">${t(f.nom).split(':')[0]}</a>`).join(', ') })}
       ${t("Si tens el PVPC, el preu de l'energia canvia cada hora; aquí pots posar el preu mitjà que surt a la factura.")}</p>
     </details>
   `;

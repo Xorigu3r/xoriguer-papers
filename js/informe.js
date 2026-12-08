@@ -36,7 +36,7 @@ function marc(el, titol, cos, resumText) {
 }
 const buit = (el, text, enllac) => { el.innerHTML = `<div class="buit"><p>${text}</p><p class="petit">${enllac}</p></div>`; };
 const avisosHtml = (avisos) => (avisos.length ? `<h2>${t('Avisos')}</h2><ul class="informe-avisos">${avisos.map((a) => `<li class="${a.nivell}">${a.text}</li>`).join('')}</ul>` : '');
-const fontsHtml = (dades) => `<h2>${t('Fonts oficials')}</h2><ul class="informe-fonts">${(dades.fonts ?? []).map((f) => `<li>${esc(f.nom)}</li>`).join('')}</ul>`;
+const fontsHtml = (dades) => `<h2>${t('Fonts oficials')}</h2><ul class="informe-fonts">${(dades.fonts ?? []).map((f) => `<li>${esc(t(f.nom))}</li>`).join('')}</ul>`;
 
 export function vistaInforme(el, tipus, { dades, dadesLlum }) {
   if (tipus === 'llum') return informeLlum(el, dadesLlum);

@@ -217,6 +217,7 @@ details.linia p { margin: .35rem 0 .2rem; font-size: .85rem; color: var(--text-s
 }
 .idioma button[aria-pressed="true"] { background: var(--primari); color: var(--sobre-primari); }
 .idioma button:focus-visible { outline: 2px solid var(--primari); outline-offset: -2px; }
+@media (max-width: 480px) { .idioma button { padding: .35rem .45rem; font-size: .75rem; } }
 
 /* Factura de llum: on van els diners */
 .barra-parts { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: var(--superficie-2); margin: .5rem 0 .75rem; }

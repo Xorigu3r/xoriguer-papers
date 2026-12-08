@@ -7,6 +7,10 @@ import { avisosNomina, avisosLlum } from '../js/historial.js';
 import { pendent } from '../js/ocr.js';
 import { interpretaFactura } from '../js/llum/llegeix-pdf.js';
 import { interpretaNomina, agrupaLinies } from '../js/nomina/llegeix-pdf.js';
+import { canviaIdioma } from '../js/i18n.js';
+
+// Els textos dels avisos es comproven en català (l'idioma del codi), sigui quin sigui l'idioma del sistema
+canviaIdioma('ca');
 
 const dades = JSON.parse(readFileSync(new URL('../data/llum-2026.json', import.meta.url), 'utf8'));
 const avui = new Date('2026-11-10T12:00:00Z');

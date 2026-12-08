@@ -1,5 +1,5 @@
 // Service worker: l'app funciona sense connexió. Canvia VERSIO quan publiquis canvis.
-const VERSIO = 'pdc-v16-actualitza-relleu3d';
+const VERSIO = 'pdc-v17-idiomes-fr-en';
 const FITXERS = [
   './',
   'index.html',
@@ -10,6 +10,8 @@ const FITXERS = [
   'js/app.js',
   'js/i18n.js',
   'js/i18n-es.js',
+  'js/i18n-fr.js',
+  'js/i18n-en.js',
   'js/nomina/calc.js',
   'js/nomina/textos.js',
   'js/nomina/vistes.js',

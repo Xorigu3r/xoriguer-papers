@@ -2,7 +2,7 @@ import { calculaNomina, fmt } from './calc.js';
 import { seccioModel145, llegeixLlistes145, enllacaModel145 } from './model145.js';
 import { explicacions as expl, glossari as gloss } from './textos.js';
 import { glossari as glossLlum } from '../llum/textos.js';
-import { t } from '../i18n.js';
+import { t, decimal } from '../i18n.js';
 import { peuResultat, resumNomina } from '../historial.js';
 import { seccioPdf, enllacaPdf, resumLectura, CAMPS_PDF } from './vista-pdf.js';
 
@@ -33,7 +33,7 @@ function desa() {
 }
 
 const h = (html) => { const tpl = document.createElement('template'); tpl.innerHTML = html.trim(); return tpl.content; };
-const pct = (n) => `${String(n).replace('.', ',')} %`;
+const pct = (n) => `${decimal(n)} %`;
 
 // ---------- Inici ----------
 export function vistaInici(el) {

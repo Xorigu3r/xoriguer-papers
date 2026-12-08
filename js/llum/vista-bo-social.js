@@ -3,7 +3,7 @@ import { avaluaBoSocial } from './bo-social.js';
 import { estatLlum } from './vistes.js';
 import { calculaFactura } from './calc.js';
 import { fmt } from '../nomina/calc.js';
-import { t, locale } from '../i18n.js';
+import { t, locale, decimal } from '../i18n.js';
 
 const nf = (v, dec = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: 0, maximumFractionDigits: dec }).format(v);
 let estat = { adults: '1', menors: '0', ingressos: '', familiaNombrosa: false, pensionistes: false, imv: false, especial: false, potencia: '', consumAnual: '', preuEnergia: '' };
@@ -54,10 +54,10 @@ export function vistaBoSocial(el, dades) {
           <legend>${t('La teva llum')}</legend>
           ${deFactura.potencia ? `<p class="petit">${t("He agafat les dades de la factura que tens a «Comprovar la factura». Pots canviar-les.")}</p>` : ''}
           <div class="graella">
-            ${camp('potencia', t('Potència contractada'), { sufix: 'kW', step: '0.01', placeholder: '3,45' })}
+            ${camp('potencia', t('Potència contractada'), { sufix: 'kW', step: '0.01', placeholder: decimal(3.45) })}
             ${camp('consumAnual', t('Consum de tot un any'), { sufix: 'kWh', step: '10', placeholder: t('opcional') })}
           </div>
-          ${camp('preuEnergia', t("Preu mitjà de l'energia"), { sufix: '€/kWh', step: '0.001', placeholder: '0,13', ajuda: t("Per calcular l'estalvi. Si no el saps, es fa servir 0,13 €/kWh (aproximat).") })}
+          ${camp('preuEnergia', t("Preu mitjà de l'energia"), { sufix: '€/kWh', step: '0.001', placeholder: decimal(0.13), ajuda: t("Per calcular l'estalvi. Si no el saps, es fa servir 0,13 €/kWh (aproximat).") })}
         </fieldset>
       </form>
       <section id="resultat-bo" class="resultat" aria-live="polite"></section>
@@ -117,6 +117,6 @@ function resultat(r, dades) {
   return `${cap}${r.ingressos != null || r.categoria !== 'no' ? explicaLlindar : ''}${estalvi}${passos}
     <details class="ajuda gran"><summary>${t("D'on surten aquestes xifres")}</summary>
       <p>${t("Llindars i límits de consum del Reial decret 897/2017; descomptes del 2026 del Reial decret llei 7/2026. L'IPREM és el de 14 pagues ({iprem} €). Aquesta calculadora és orientativa: qui decideix és la comercialitzadora de referència amb la documentació.", { iprem: nf(r.iprem) })}</p>
-      <ul>${bs.fonts.map((f) => `<li><a href="${f.url}" target="_blank" rel="noopener">${f.nom}</a></li>`).join('')}</ul>
+      <ul>${bs.fonts.map((f) => `<li><a href="${f.url}" target="_blank" rel="noopener">${t(f.nom)}</a></li>`).join('')}</ul>
     </details>`;
 }

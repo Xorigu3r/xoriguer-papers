@@ -2,6 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { calculaFactura, diesEntre, trams, potenciaRecomanada, aplicaSimulacio } from '../js/llum/calc.js';
+import { canviaIdioma } from '../js/i18n.js';
+
+// Els textos dels avisos es comproven en català (l'idioma del codi), sigui quin sigui l'idioma del sistema
+canviaIdioma('ca');
 
 const dades = JSON.parse(readFileSync(new URL('../data/llum-2026.json', import.meta.url), 'utf8'));
 const aprox = (a, b, tol = 0.011) => assert.ok(Math.abs(a - b) <= tol, `${a} ≠ ${b}`);

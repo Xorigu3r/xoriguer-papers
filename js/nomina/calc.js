@@ -2,7 +2,7 @@
 // L'IRPF segueix l'algoritme oficial de l'AEAT (procediment general, sense regularitzacions).
 // Tot es calcula al dispositiu; res no surt d'aquí.
 
-import { t } from '../i18n.js';
+import { t, locale, decimal } from '../i18n.js';
 
 const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 const trunca2 = (n) => Math.floor((n + 1e-9) * 100) / 100;
@@ -321,7 +321,7 @@ function avisos(res, dades) {
 }
 
 export function fmt(n) {
-  return new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR' }).format(n);
+  return new Intl.NumberFormat(locale(), { style: 'currency', currency: 'EUR' }).format(n);
 }
 
-export const pc = (n) => `${String(n).replace('.', ',')} %`;
+export const pc = (n) => `${decimal(n)} %`;

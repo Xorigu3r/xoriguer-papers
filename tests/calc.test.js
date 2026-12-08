@@ -2,6 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { calculaNomina, estimaIRPF } from '../js/nomina/calc.js';
+import { canviaIdioma } from '../js/i18n.js';
+
+// Els textos dels avisos es comproven en català (l'idioma del codi), sigui quin sigui l'idioma del sistema
+canviaIdioma('ca');
 
 const dades = JSON.parse(readFileSync(new URL('../data/nomina-2026.json', import.meta.url)));
 

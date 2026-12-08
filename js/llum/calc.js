@@ -1,6 +1,6 @@
 // Motor de càlcul de la factura de llum (tarifa 2.0TD, fins a 15 kW). Funcions pures.
 // Reben les dades de l'any (data/llum-AAAA.json) i l'entrada de l'usuari. Tot es calcula al dispositiu.
-import { t } from '../i18n.js';
+import { t, decimal } from '../i18n.js';
 import { fmt } from '../nomina/calc.js';
 
 const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -8,7 +8,7 @@ const num = (v) => {
   const n = typeof v === 'string' ? parseFloat(v.replace(',', '.')) : Number(v);
   return Number.isFinite(n) ? n : 0;
 };
-const kw = (n) => String(Math.round(n * 1000) / 1000).replace('.', ',');
+const kw = (n) => decimal(n, 3);
 const opcional = (v) => (v === '' || v == null ? null : num(v));
 const DIA = 864e5;
 const dataUTC = (s) => {
@@ -166,11 +166,11 @@ function avisos(res, dades) {
 
   // Preus de potència que no poden ser per dia
   for (const l of res.liniesPotencia) {
-    if (l.preu > 0.5) a.push({ nivell: 'alerta', text: t('El preu de potència {p} ({preu} €/kW) sembla anual o mensual. Aquí cal posar-lo per dia: divideix-lo per 365 (si és anual) o per 30 (si és mensual).', { p: l.periode, preu: String(l.preu).replace('.', ',') }) });
-    else if (l.kW > 0 && l.preu > 0 && l.preu < l.preuRegulat * 0.98) a.push({ nivell: 'alerta', text: t('El preu de potència {p} és inferior als peatges i càrrecs oficials ({oficial} €/kW·dia). Comprova que el preu sigui per kW i dia.', { p: l.periode, oficial: l.preuRegulat.toFixed(6).replace('.', ',') }) });
+    if (l.preu > 0.5) a.push({ nivell: 'alerta', text: t('El preu de potència {p} ({preu} €/kW) sembla anual o mensual. Aquí cal posar-lo per dia: divideix-lo per 365 (si és anual) o per 30 (si és mensual).', { p: l.periode, preu: decimal(l.preu) }) });
+    else if (l.kW > 0 && l.preu > 0 && l.preu < l.preuRegulat * 0.98) a.push({ nivell: 'alerta', text: t('El preu de potència {p} és inferior als peatges i càrrecs oficials ({oficial} €/kW·dia). Comprova que el preu sigui per kW i dia.', { p: l.periode, oficial: decimal(l.preuRegulat) }) });
   }
   for (const l of res.liniesEnergia) {
-    if (l.kWh > 0 && l.preu > 1) a.push({ nivell: 'alerta', text: t("El preu de l'energia {p} ({preu}) és massa alt per ser €/kWh. Potser és en €/MWh o en cèntims: divideix-lo per 1.000 o per 100.", { p: l.periode, preu: String(l.preu).replace('.', ',') }) });
+    if (l.kWh > 0 && l.preu > 1) a.push({ nivell: 'alerta', text: t("El preu de l'energia {p} ({preu}) és massa alt per ser €/kWh. Potser és en €/MWh o en cèntims: divideix-lo per 1.000 o per 100.", { p: l.periode, preu: decimal(l.preu) }) });
   }
 
   // Potència: el maxímetre diu quanta en fas servir de veritat
@@ -188,7 +188,7 @@ function avisos(res, dades) {
   if (res.repartiment && !e.unPreu) {
     const vall = res.repartiment.P3;
     const difPreu = e.preuEnergia.P1 - e.preuEnergia.P3;
-    if (vall < 0.3 && difPreu > 0.02) a.push({ nivell: 'info', text: t("Només el {pct} del teu consum és en hores vall. Posar rentadores, rentaplats o la càrrega del cotxe a la nit o el cap de setmana et pot estalviar fins a {dif} cèntims per kWh.", { pct: `${Math.round(vall * 100)} %`, dif: (difPreu * 100).toFixed(1).replace('.', ',') }) });
+    if (vall < 0.3 && difPreu > 0.02) a.push({ nivell: 'info', text: t("Només el {pct} del teu consum és en hores vall. Posar rentadores, rentaplats o la càrrega del cotxe a la nit o el cap de setmana et pot estalviar fins a {dif} cèntims per kWh.", { pct: `${Math.round(vall * 100)} %`, dif: decimal(Math.round(difPreu * 1000) / 10, 1) }) });
   }
   if (e.unPreu && res.kWh > 0) a.push({ nivell: 'info', text: t("Tens un preu únic d'energia: et costa igual a qualsevol hora. Si pots concentrar consum a la nit i el cap de setmana, una tarifa amb tres períodes podria sortir més barata.") });
 

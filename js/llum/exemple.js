@@ -17,7 +17,7 @@ const LECTURA_ANTERIOR = { P1: 8412, P2: 10377, P3: 17905 };
 const HISTORIAL = [310, 295, 302, 268, 240, 225, 251, 318, 342, 296, 249, 270]; // kWh, nov. 2025 – oct. 2026
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const nf = (v, dec) => new Intl.NumberFormat('ca-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: 'always' }).format(v);
+const nf = (v, dec) => new Intl.NumberFormat(locale(), { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: 'always' }).format(v);
 const kw = (v) => nf(v, v % 1 ? (String(v).split('.')[1].length > 1 ? 2 : 1) : 0);
 
 export function vistaFacturaExemple(el, dades) {

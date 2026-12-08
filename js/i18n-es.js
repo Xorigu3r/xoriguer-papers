@@ -665,4 +665,19 @@ export const ES = {
   "Si el bo social és sever i serveis socials paguen almenys la meitat de la factura, no et poden tallar la llum.": "Si el bono social es severo y servicios sociales pagan al menos la mitad de la factura, no te pueden cortar la luz.",
   "D'on surten aquestes xifres": "De dónde salen estas cifras",
   "Llindars i límits de consum del Reial decret 897/2017; descomptes del 2026 del Reial decret llei 7/2026. L'IPREM és el de 14 pagues ({iprem} €). Aquesta calculadora és orientativa: qui decideix és la comercialitzadora de referència amb la documentació.": "Umbrales y límites de consumo del Real Decreto 897/2017; descuentos de 2026 del Real Decreto-ley 7/2026. El IPREM es el de 14 pagas ({iprem} €). Esta calculadora es orientativa: quien decide es la comercializadora de referencia con la documentación.",
+
+  // Noms de les fonts oficials (data/*.json)
+  "Orden PJC/297/2026 (cotització 2026), BOE-A-2026-7296": "Orden PJC/297/2026 (cotización 2026), BOE-A-2026-7296",
+  "Real Decreto 126/2026 (SMI 2026), BOE-A-2026-3815": "Real Decreto 126/2026 (SMI 2026), BOE-A-2026-3815",
+  "AEAT: Algoritme de càlcul del tipus de retenció 2026 (a partir del 10/09/2026)": "AEAT: Algoritmo de cálculo del tipo de retención 2026 (a partir del 10/09/2026)",
+  "Resolució CNMC de 18/12/2025: peatges de transport i distribució 2026, BOE-A-2025-26348": "Resolución CNMC de 18/12/2025: peajes de transporte y distribución 2026, BOE-A-2025-26348",
+  "Orden TED/1524/2025: càrrecs del sistema elèctric 2026, BOE-A-2025-26705": "Orden TED/1524/2025: cargos del sistema eléctrico 2026, BOE-A-2025-26705",
+  "Llei 38/1992 d'impostos especials, art. 99 (impost elèctric), BOE-A-1992-28741": "Ley 38/1992 de impuestos especiales, art. 99 (impuesto eléctrico), BOE-A-1992-28741",
+  "Real Decreto-ley 7/2026 (IVA 10 % i impost elèctric 0,5 %), BOE-A-2026-6544": "Real Decreto-ley 7/2026 (IVA 10 % e impuesto eléctrico 0,5 %), BOE-A-2026-6544",
+  "Real Decreto-ley 18/2026 (la rebaixa no es va aplicar al juny), BOE-A-2026-14112": "Real Decreto-ley 18/2026 (la rebaja no se aplicó en junio), BOE-A-2026-14112",
+  "Real Decreto-ley 25/2026 (rebaixa condicionada a l'IPC per a novembre i desembre), BOE-A-2026-20265": "Real Decreto-ley 25/2026 (rebaja condicionada al IPC para noviembre y diciembre), BOE-A-2026-20265",
+  "Lloguer del comptador: Orden ITC/3860/2007 i Orden IET/1491/2013": "Alquiler del contador: Orden ITC/3860/2007 y Orden IET/1491/2013",
+  "Real Decreto 897/2017 (bo social), text consolidat, BOE-A-2017-11505": "Real Decreto 897/2017 (bono social), texto consolidado, BOE-A-2017-11505",
+  "Real Decreto-ley 7/2026, art. 1 (descomptes del 2026), BOE-A-2026-6544": "Real Decreto-ley 7/2026, art. 1 (descuentos de 2026), BOE-A-2026-6544",
+  "MITECO: preguntes freqüents del bo social": "MITECO: preguntas frecuentes del bono social",
 };

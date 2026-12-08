@@ -3,7 +3,7 @@
 // i les dades de l'any, així sempre quadren amb la normativa vigent.
 import { calculaNomina, fmt } from './calc.js';
 import { explicacions as expl } from './textos.js';
-import { t } from '../i18n.js';
+import { t, locale } from '../i18n.js';
 import { creaPunts, htmlPopover, activaPunts } from '../punts.js';
 
 const EXEMPLE = {
@@ -16,7 +16,7 @@ const DIES = 30;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Números com a les nòmines: sense símbol d'euro, amb coma decimal
-const n2 = (v) => new Intl.NumberFormat('ca-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }).format(v);
+const n2 = (v) => new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }).format(v);
 const r2 = (v) => Math.round(v * 100) / 100;
 
 export function vistaNominaExemple(el, dades) {

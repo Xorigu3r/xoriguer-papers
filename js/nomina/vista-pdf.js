@@ -2,11 +2,11 @@
 // al dispositiu i mostra què s'ha trobat perquè es revisi abans de fiar-se del càlcul.
 import { llegeixNominaPdf, nominaDeItems } from './llegeix-pdf.js';
 import { fmt } from './calc.js';
-import { t } from '../i18n.js';
+import { t, decimal } from '../i18n.js';
 import { seccioPdf as seccioPdfComu, enllacaPdf as enllacaPdfComu } from '../pdf-ui.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const pc = (n) => `${String(n).replace('.', ',')} %`;
+const pc = (n) => `${decimal(n)} %`;
 
 // Camps de diners que omple el PDF: abans d'aplicar una lectura es buiden, perquè no quedin xifres d'una altra nòmina
 export const CAMPS_PDF = ['salariBase', 'complementsSalarials', 'noSalarials', 'horesExtres', 'prorratejades', 'importPagaExtra', 'irpfNomina', 'netNomina'];
